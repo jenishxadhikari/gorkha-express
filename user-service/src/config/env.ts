@@ -16,6 +16,13 @@ const envSchema = z.object({
     .transform((s) => s.split(",")),
   DATABASE_URL: z.url({ error: "Database url is required." }),
   REDIS_URL: z.url({ error: "Redis url is required." }),
+  RESEND_API_KEY: z.string().nonempty({ error: "Resend api key is required" }),
+  OTP_TTL: z.coerce.number().default(300),
+  OTP_HMAC_SECRET: z
+    .string()
+    .length(64, { error: "Otp hmac secret required." }),
+  OTP_RATE_MAX_PER_HOUR: z.coerce.number().default(5),
+  OTP_ATTEMPTS_MAX_PER_HOUR: z.coerce.number().default(5),
 });
 
 export const env = envSchema.parse(process.env);

@@ -11,7 +11,7 @@ export class ApiError extends Error {
 
   static handler(err: ApiError, res: Response) {
     return res.status(err.statusCode).json({
-      type: "error",
+      success: false,
       message: err.message,
     });
   }
