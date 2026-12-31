@@ -2,6 +2,7 @@ allowBuilds:
   '@prisma/engines': true
   argon2: true
   esbuild: true
+  node-base64: true
   prisma: true
 overrides:
   effect@<=3.22.0: ^3.22.1
